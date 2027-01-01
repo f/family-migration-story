@@ -2,7 +2,7 @@
 
 Contents: Everywhere · Turkey and the Ottoman Empire · Population exchange 1923 · Greece · Balkans (Bulgaria, Bosnia, Serbia, North Macedonia, Albania) · Caucasus and the Russian Empire · Middle East and North Africa · Europe and the Americas · Name-based record searches
 
-What each archive is good for, and how to get in. Archives marked *(no API)* are read with WebFetch or the built-in browser; `scripts/research/archives.py --links` prints search links for the main ones. URLs change: if one fails, search for the institution's name.
+What each archive is good for, and how to get in. Archives marked *(no API)* are read with web fetch or a browser tool; `scripts/research/archives.py --links` prints search links for the main ones. URLs change: if one fails, search for the institution's name.
 
 ## Everywhere
 

@@ -20,12 +20,12 @@ From a family tree to (1) a research dossier with sources, (2) an HTML report, (
   video/out/<name>.mp4       phase 4: 1080p and 720p deliverables
 ```
 
-`$SKILL` means this skill's directory. Scripts are plain Python 3 / Node / zsh; run Python with `-I`.
+`$SKILL` means this skill's directory: the base directory shown when the skill loads. Shell variables don't persist between commands, so write the absolute path or set `SKILL=<path>` in the same command. Scripts are plain Python 3 / Node / zsh; run Python with `-I`.
 
 ## Privacy: names stay on this machine
 
 Family trees hold names, dates and places of real, partly living people.
-- Research queries, API calls, page fetches and image searches contain **places, years and topics only**, never a person's name. The research scripts are built that way; keep your WebSearch/WebFetch queries the same.
+- Research queries, API calls, page fetches and image searches contain **places, years and topics only**, never a person's name. The research scripts are built that way; keep your web search queries and fetched URLs the same.
 - Speech synthesis and speech recognition run locally (yazgi-tts, macOS `say`, faster-whisper). Don't send narration to a cloud TTS.
 - The report and the video contain family names. Keep them as local files; publish or upload only if the user asks.
 - Name-based record searches (passenger lists, archive name indexes, FamilySearch) need the user's explicit OK first. See the end of `references/archives-by-region.md`.
@@ -49,7 +49,7 @@ Read `references/research-playbook.md` before starting, and `references/archives
    - `python3 -I $SKILL/scripts/research/places.py "<place>"`: identity, coordinates, names in every language, admin history.
    - `python3 -I $SKILL/scripts/research/papers.py "<place> <topic>" "<old name> <period>" …`: journal articles and theses (OpenAlex, Crossref, DergiPark).
    - `python3 -I $SKILL/scripts/research/archives.py "<query>" --links`: digitised books, yearbooks and photos, plus links into archives without APIs (Ottoman archive catalogue, HathiTrust, Library of Congress, Gallica, national libraries).
-   - WebSearch and WebFetch for what the APIs miss. Read the local-language sources and the PDFs, and cite pages.
+   - Web search and web fetch for what the APIs miss. Read the local-language sources and the PDFs, and cite pages.
    - Answer the playbook's ten questions and write each finding as a claim with sources and a confidence grade in `research/dossier.json`.
 3. Build the world-events spine (10-20 dated events touching the family's places) and the "other side of the mirror" for every forced migration.
 4. Images: `python3 -I $SKILL/scripts/research/commons_search.py 6 "<place> 1900" …` → choose free-licensed period images that really show the place, then list them in `research/images.tsv`.

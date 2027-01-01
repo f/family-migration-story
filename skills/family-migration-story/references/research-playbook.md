@@ -44,7 +44,7 @@ For each place × period, aim to answer most of these. They are what turned a li
 
 | step | what | how |
 |---|---|---|
-| 1 | Orientation | Wikipedia in the local language and English (links from `places.py`). Read with WebFetch. Harvest its references. |
+| 1 | Orientation | Wikipedia in the local language and English (links from `places.py`). Read with web fetch. Harvest its references. |
 | 2 | Scholarship | `scripts/research/papers.py` (OpenAlex + Crossref; covers most of DergiPark). Run several phrasings in several languages. Open the PDFs that matter (`oa_url`) and read the relevant pages; cite page numbers. Theses: YÖK Ulusal Tez Merkezi, national repositories. |
 | 3 | Digitised primary sources | `scripts/research/archives.py` (Internet Archive, Europeana) plus `--links` for archives without an API: Ottoman State Archives catalogue, HathiTrust, Google Books, Library of Congress, Gallica, ANNO, Greek press. Yearbooks (salname) and census tables are often on Internet Archive or HathiTrust. |
 | 4 | Statistics | Census and yearbook tables by place: see `archives-by-region.md`. Even one number ("in 1906 the kaza had 14,200 Muslims and 3,100 Greeks") anchors a scene. |
@@ -52,7 +52,7 @@ For each place × period, aim to answer most of these. They are what turned a li
 | 6 | Images | `scripts/research/commons_search.py`, then SALT Research, Library of Congress, Europeana. Only reuse images with a clear free license; record author and license. |
 | 7 | Local and oral | Municipality and association sites, exchange-heritage foundations, local histories, village blogs. Useful leads, but usually `tradition` until confirmed. |
 
-Use WebSearch (mode `extended` for niche or non-English topics) to find what the APIs miss, then WebFetch the pages. When a site refuses automated access, use the built-in browser if the user is watching, or move on. Never try to get around a block.
+Use web search to find what the APIs miss, then fetch the pages. If your search tool has an `extended` mode, use it for niche or non-English topics. When a site refuses automated access, use a browser tool if you have one and the user is watching, or move on. Never try to get around a block.
 
 When a PDF is downloaded, read it locally (`uv run --with pypdf python -I -c "…"`) and cite the page.
 

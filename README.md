@@ -2,7 +2,7 @@
 
 **Soy ağacınızı verin; Claude atalarınızın yaşadığı her yeri kendi döneminde araştırsın, kaynaklı bir rapor yazsın ve ailenizin göçünü Türkçe seslendirmeli bir harita videosuyla anlatsın.**
 
-`family-migration-story`, [Claude Code](https://code.claude.com) için bir skill ve plugin'dir. Girdi olarak e-Devlet "Alt-Üst Soy Bilgisi" PDF'ini, MyHeritage / Ancestry / FamilySearch'ten alınmış bir GEDCOM dosyasını ya da elle yazılmış bir listeyi kabul eder.
+`family-migration-story`, [Claude Code](https://code.claude.com) ve [OpenCode](https://opencode.ai) için bir skill'dir. Claude Code'a plugin olarak kurulur. Girdi olarak e-Devlet "Alt-Üst Soy Bilgisi" PDF'ini, MyHeritage / Ancestry / FamilySearch'ten alınmış bir GEDCOM dosyasını ya da elle yazılmış bir listeyi kabul eder.
 
 ![Örnek videodan: Selanik'ten İzmir'e mübadele yolu](docs/ornek-rota.gif)
 
@@ -40,6 +40,8 @@ Skill'in kendi ayarlarında da `model: claude-opus-5-5` ve `effort: xhigh` var. 
 
 ## Kurulum
 
+### Claude Code
+
 Terminalde iki komut:
 
 ```bash
@@ -75,14 +77,44 @@ Plugin sistemi yerine yalnızca skill klasörünü kullanmak isterseniz:
 git clone https://github.com/f/family-migration-story.git && cp -R family-migration-story/skills/family-migration-story ~/.claude/skills/
 ```
 
+### OpenCode
+
+Depoyu indirin, sonra skill'i ve `/family-migration-story` komutunu OpenCode'un klasörlerine kopyalayın:
+
+```bash
+git clone https://github.com/f/family-migration-story.git
+mkdir -p ~/.config/opencode/skills ~/.config/opencode/commands
+cp -R family-migration-story/skills/family-migration-story ~/.config/opencode/skills/
+cp family-migration-story/.opencode/commands/family-migration-story.md ~/.config/opencode/commands/
+```
+
+Skill ya da komut görünmüyorsa oturumda `/reload` yazın. OpenCode, `~/.claude/skills/` klasörünü de okur. Skill'i Claude Code için oraya kopyaladıysanız yalnızca komutu kopyalamanız yeterli.
+
+Güncellemek için eski kopyayı silip yenisini kopyalayın:
+
+```bash
+git -C family-migration-story pull
+rm -rf ~/.config/opencode/skills/family-migration-story
+cp -R family-migration-story/skills/family-migration-story ~/.config/opencode/skills/
+cp family-migration-story/.opencode/commands/family-migration-story.md ~/.config/opencode/commands/
+```
+
+Kaldırmak için:
+
+```bash
+rm -rf ~/.config/opencode/skills/family-migration-story ~/.config/opencode/commands/family-migration-story.md
+```
+
 ### Gereksinimler
 
 | Ne için | Gereken |
 |---|---|
-| Her şey | Güncel Claude Code, web araması açık |
+| Her şey | Güncel Claude Code ya da OpenCode, web araması açık |
 | e-Devlet PDF'i okumak | [uv](https://docs.astral.sh/uv/) (pypdf'i geçici olarak kurar) |
 | Araştırma ve rapor | Python 3.10+ (yalnızca standart kütüphane) |
 | Video | Node.js 20+, ffmpeg/ffprobe, uv ve yaklaşık 5 GB boş disk |
+
+OpenCode ilk web aramasında izninizi alır ve bir [arama sağlayıcısı](https://opencode.ai/docs/websearch) seçmenizi ister.
 
 Video için gereken modeller ilk kullanımda bir kez indirilir:
 - yazgi-tts modeli (~1,2 GB)
@@ -93,13 +125,13 @@ Skill macOS'ta geliştirildi ve denendi. Türkçe dışındaki dillerde macOS'un
 
 ## Kullanım
 
-Soy ağacınızı Claude Code'a verin ve ne istediğinizi yazın:
+Soy ağacınızı Claude Code'a ya da OpenCode'a verin ve ne istediğinizi yazın:
 
 - "Ekteki e-Devlet soy ağacımı araştır; kaynaklı bir rapor ve Türkçe seslendirmeli bir harita videosu hazırla."
 - "MyHeritage'tan aldığım `family.ged` dosyasındaki ailemin nereden geldiğini araştır, kaynaklı rapor yaz. Video şimdilik gerekmiyor."
 - "Anneannemin ailesi 1924'te Kavala'dan gelmiş, babamın tarafı Rize'den. Elimde bu isimler ve doğum yılları var, bir göç videosu yapalım."
 
-Skill'i doğrudan çağırmak için `/family-migration-story` yazabilirsiniz.
+Skill'i doğrudan çağırmak için `/family-migration-story` yazabilirsiniz. OpenCode'da `@family-migration-story` yazmak da skill'i yükler.
 
 **e-Devlet PDF'i nasıl alınır?**
 1. turkiye.gov.tr'de "Alt-Üst Soy Bilgisi Sorgulama" hizmetini açın.
@@ -179,6 +211,7 @@ Deniz şunu yazıyor:
 
 ```bash
 SKILL=~/.claude/skills/family-migration-story   # plugin kurduysanız: Claude'a skill klasörünün yolunu sorun
+# OpenCode'a kurduysanız: SKILL=~/.config/opencode/skills/family-migration-story
 zsh $SKILL/scripts/new_project.sh /tmp/ornek/video && cd /tmp/ornek/video
 cp $SKILL/assets/example/video-data/*.json src/data/
 python3 -I $SKILL/scripts/research/commons_fetch.py $SKILL/assets/example/images.tsv public/img src/data/credits.json
@@ -195,19 +228,20 @@ Soy ağaçları yaşayan insanların adlarını, doğum tarihlerini ve yerlerini
 - **Çıktılar yerel kalır.** Rapor ve video bilgisayarınızda dosya olarak durur; siz istemedikçe hiçbir yere yüklenmez.
 - **İsimle kayıt araması sizin onayınızla yapılır.** Yolcu listeleri, arşiv isim dizinleri ve FamilySearch gibi aramalar yalnızca açıkça izin verirseniz yapılır.
 
-Soy ağacınız, Claude ile yaptığınız konuşmanın bir parçası olarak işlenir. Yukarıdaki kurallar, verinin bu konuşmanın dışına (arama motorlarına, arşivlere, ses servislerine) çıkmamasını sağlar.
+Soy ağacınız, modelle yaptığınız konuşmanın bir parçası olarak işlenir (Claude Code'da Claude, OpenCode'da seçtiğiniz model). Yukarıdaki kurallar, verinin bu konuşmanın dışına (arama motorlarına, arşivlere, ses servislerine) çıkmamasını sağlar.
 
 ## Klasör yapısı
 
 ```text
-.claude-plugin/          plugin ve marketplace tanımı
+.claude-plugin/          Claude Code plugin ve marketplace tanımı
+.opencode/               OpenCode ayarı ve `/family-migration-story` komutu
 skills/family-migration-story/
-  SKILL.md               iş akışı (Claude'un okuduğu talimatlar)
+  SKILL.md               iş akışı (modelin okuduğu talimatlar)
   references/            araştırma rehberi, bölgelere göre arşivler, hikâye ve video rehberi, veri biçimleri
   scripts/               e-Devlet ve GEDCOM içe aktarma, soy ağacı araçları, araştırma araçları, rapor, ses kontrolü, teslim
   assets/template/       Remotion video projesi şablonu
   assets/example/        uydurma Örnek ailesi
-evals/                   `claude plugin eval` ile çalışan iki test senaryosu
+evals/                   iki test senaryosu; çalıştırma adımları evals/README.md içinde
 docs/                    bu sayfadaki görseller
 ```
 
